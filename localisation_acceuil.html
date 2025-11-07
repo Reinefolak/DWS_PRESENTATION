@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Localisation des Membres - DWS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+    body { font-family: 'Poppins', sans-serif; }
+
+    .vanta-bg {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+    }
+    .glass-card {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    input, select, textarea {
+      color: #f8fafc;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    input::placeholder, textarea::placeholder {
+      color: rgba(248,250,252,0.6);
+    }
+    input:focus {
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(59,130,246,0.12);
+      border-color: rgba(59,130,246,0.9);
+    }
+
+    button { cursor: pointer; }
+    .container { max-width: 980px; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-blue-900 to-indigo-900 text-white min-h-screen relative">
+  <div id="vanta-bg" class="vanta-bg"></div>
+
+  <div class="container mx-auto px-4 py-12 relative">
+    <!-- HEADER -->
+    <header class="flex justify-between items-center mb-12">
+      <div class="flex items-center">
+        <img src="images/logo-dws.png" alt="Logo DWS" class="w-12 h-12 mr-4 rounded-full border border-white/20 shadow-md">
+        <h1 class="text-2xl font-bold">Localisation des Membres DWS</h1>
+      </div>
+      <a href="index.html" class="text-blue-300 hover:text-white transition flex items-center">
+        <i data-feather="arrow-left" class="mr-2"></i> Retour
+      </a>
+    </header>
+
+    <!-- FORMULAIRE LOCALISATION -->
+    <section class="glass-card p-8 mb-12 shadow-xl">
+      <h2 class="text-2xl font-bold mb-6 text-center">Enregistrer une Localisation</h2>
+      <form id="localisationForm" class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="nom" class="block text-sm font-medium mb-1">Nom du membre :</label>
+            <input type="text" id="nom" class="w-full p-2 rounded-lg" placeholder="Ex: Dossou Fabrice" required>
+          </div>
+          <div>
+            <label for="service" class="block text-sm font-medium mb-1">Service / Département :</label>
+            <input type="text" id="service" class="w-full p-2 rounded-lg" placeholder="Ex: SRH" required>
+          </div>
+          <div class="md:col-span-2">
+            <label for="position" class="block text-sm font-medium mb-1">Position actuelle :</label>
+            <div class="flex gap-2">
+              <input type="text" id="position" class="w-full p-2 rounded-lg" placeholder="Ex: Cotonou, siège DWS" required>
+              <button type="button" id="getLocationBtn" class="bg-blue-600 hover:bg-blue-700 text-white px-4 rounded-lg">
+                📍
+              </button>
+            </div>
+            <p id="locationStatus" class="text-sm text-blue-300 mt-1"></p>
+          </div>
+        </div>
+
+        <div class="text-center mt-6">
+          <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition font-medium">
+            Enregistrer
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- TABLEAU DES LOCALISATIONS -->
+    <section class="glass-card p-8 shadow-xl">
+      <h2 class="text-2xl font-bold mb-6 text-center">Liste des Localisations</h2>
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-sm text-left text-white/90">
+          <thead class="text-blue-300 border-b border-white/30">
+            <tr>
+              <th class="py-2 px-4">Nom</th>
+              <th class="py-2 px-4">Service</th>
+              <th class="py-2 px-4">Position</th>
+              <th class="py-2 px-4">Date / Heure</th>
+            </tr>
+          </thead>
+          <tbody id="localisationTable" class="divide-y divide-white/20"></tbody>
+        </table>
+      </div>
+
+      <div class="text-center mt-6">
+        <button id="clearAll" class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg transition font-medium">
+          Supprimer tout
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <footer class="bg-black/20 py-8 mt-24">
+    <div class="container mx-auto px-4 text-center text-blue-200">
+      <p>© 2025 Digital Winner Solutions | Suivi des Localisations</p>
+    </div>
+  </footer>
+
+  <script>
+    feather.replace();
+    VANTA.GLOBE({
+      el: "#vanta-bg",
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      minHeight: 200.00,
+      minWidth: 200.00,
+      scale: 1.00,
+      scaleMobile: 1.00,
+      color: 0x3b82f6,
+      backgroundColor: 0x111827,
+      size: 0.8
+    });
+
+    const STORAGE_KEY = "localisationsDWS";
+    const form = document.getElementById("localisationForm");
+    const table = document.getElementById("localisationTable");
+    const clearBtn = document.getElementById("clearAll");
+    const getLocationBtn = document.getElementById("getLocationBtn");
+    const positionInput = document.getElementById("position");
+    const locationStatus = document.getElementById("locationStatus");
+
+    let localisations = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+    function afficherLocalisations() {
+      table.innerHTML = "";
+      if (localisations.length === 0) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td colspan="4" class="py-4 px-4 text-center text-white/60">Aucune localisation enregistrée.</td>`;
+        table.appendChild(tr);
+        return;
+      }
+      localisations.forEach(l => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td class="py-2 px-4">${l.nom}</td>
+          <td class="py-2 px-4">${l.service}</td>
+          <td class="py-2 px-4">${l.position}</td>
+          <td class="py-2 px-4">${l.dateHeure}</td>
+        `;
+        table.appendChild(row);
+      });
+    }
+
+    afficherLocalisations();
+
+    // 🎯 Récupération automatique de la localisation
+    getLocationBtn.addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        locationStatus.textContent = "La géolocalisation n'est pas supportée par ce navigateur.";
+        return;
+      }
+
+      locationStatus.textContent = "Récupération de la position...";
+      getLocationBtn.disabled = true;
+
+      navigator.geolocation.getCurrentPosition(async (pos) => {
+        const { latitude, longitude } = pos.coords;
+        locationStatus.textContent = "Localisation obtenue ✔️";
+
+        try {
+          // Appel à l’API OpenStreetMap pour traduire les coordonnées en adresse
+          const res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`);
+          const data = await res.json();
+          const address = data.display_name || `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`;
+          positionInput.value = address;
+        } catch {
+          positionInput.value = `${latitude.toFixed(5)}, ${longitude.toFixed(5)}`;
+        }
+
+        getLocationBtn.disabled = false;
+      }, (err) => {
+        locationStatus.textContent = "Impossible de récupérer la position.";
+        getLocationBtn.disabled = false;
+      });
+    });
+
+    // 💾 Enregistrer localisation
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const newLoc = {
+        nom: document.getElementById("nom").value.trim(),
+        service: document.getElementById("service").value.trim(),
+        position: document.getElementById("position").value.trim(),
+        dateHeure: new Date().toLocaleString()
+      };
+      localisations.push(newLoc);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(localisations));
+      afficherLocalisations();
+      form.reset();
+    });
+
+    // 🗑 Supprimer tout
+    clearBtn.addEventListener("click", () => {
+      if (confirm("Voulez-vous vraiment supprimer toutes les localisations ?")) {
+        localisations = [];
+        localStorage.removeItem(STORAGE_KEY);
+        afficherLocalisations();
+      }
+    });
+  </script>
+</body>
+</html>

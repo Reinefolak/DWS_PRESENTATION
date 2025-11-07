@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suivi de Présence DWS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .vanta-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-900 to-indigo-900 text-white min-h-screen">
+    <div id="vanta-bg" class="vanta-bg"></div>
+
+    <div class="container mx-auto px-4 py-12 relative">
+      <header class="flex justify-between items-center mb-16">
+        <div class="flex items-center">
+    <img src="Logo_DWS_Blanc.png" alt="Logo DWS" class="w-12 h-12 mr-4 rounded-full border border-white/20 shadow-md">
+    <h1 class="text-2xl font-bold">Suivi de Présence DWS</h1>
+        </div>
+        <nav class="hidden md:flex space-x-8">
+                <a href="#" class="hover:text-blue-300 transition">Accueil</a>
+                <a href="membres.html" class="hover:text-blue-300 transition">Membres</a>
+                <a href="presences_accueil.html" class="hover:text-blue-300 transition">Présences</a>
+                <a href="localisation_acceuil.html" class="hover:text-blue-300 transition">Localisations</a>
+                <a href="propos.html" class="hover:text-blue-300 transition">À propos</a>
+            </nav>
+            <button class="md:hidden" id="mobile-menu-button">
+                <i data-feather="menu"></i>
+            </button>
+        </header>
+
+        <main class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="glass-card p-8 shadow-xl">
+                <h2 class="text-4xl font-bold mb-6">Gestion Numérique du Personnel</h2>
+                <p class="text-lg mb-8 text-blue-100">Optimisez le suivi des présences et la gestion des localisations de votre équipe grâce à notre solution professionnelle conçue pour Digital Winner Solutions.</p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="employe.html" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition flex items-center justify-center">
+                        <i data-feather="log-in" class="mr-2"></i> Connexion Employé
+                    </a>
+                    <a href="admin.html" class="bg-white/10 hover:bg-white/20 px-6 py-3 rounded-lg font-medium transition flex items-center justify-center">
+                        <i data-feather="user" class="mr-2"></i> Panneau Administrateur
+                    </a>
+                </div>
+            </div>
+
+            <div class="hidden lg:block">
+                <div class="glass-card p-8 relative overflow-hidden">
+                    <div class="absolute -top-20 -right-20 w-40 h-40 bg-blue-400 rounded-full opacity-20"></div>
+                    <div class="absolute -bottom-20 -left-20 w-40 h-40 bg-indigo-400 rounded-full opacity-20"></div>
+                    <h3 class="text-xl font-semibold mb-6">Statistiques de Présence du Jour</h3>
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-white/5 p-4 rounded-lg text-center">
+                            <div class="text-3xl font-bold mb-2">87%</div>
+                            <div class="text-sm text-blue-200">Présents Aujourd’hui</div>
+                        </div>
+                        <div class="bg-white/5 p-4 rounded-lg text-center">
+                            <div class="text-3xl font-bold mb-2">13</div>
+                            <div class="text-sm text-blue-200">Sites Actifs</div>
+                        </div>
+                    </div>
+                    <div class="h-2 bg-white/10 rounded-full mb-2 overflow-hidden">
+                        <div class="h-full bg-blue-400 rounded-full" style="width: 87%;"></div>
+                    </div>
+                    <p class="text-sm text-blue-200">12 employés ont pointé aujourd’hui</p>
+                </div>
+            </div>
+        </main>
+
+        <div class="mt-24 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass-card p-6 hover:bg-white/10 transition cursor-pointer">
+                <div class="w-12 h-12 rounded-full bg-blue-400/20 flex items-center justify-center mb-4">
+                    <i data-feather="users" class="text-blue-300"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Gestion de l’Équipe</h3>
+                <p class="text-blue-200">Ajoutez, modifiez et gérez tous les membres de l’équipe DWS avec des rôles détaillés.</p>
+            </div>
+            <div class="glass-card p-6 hover:bg-white/10 transition cursor-pointer">
+                <div class="w-12 h-12 rounded-full bg-indigo-400/20 flex items-center justify-center mb-4">
+                    <i data-feather="calendar" class="text-indigo-300"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Suivi des Présences</h3>
+                <p class="text-blue-200">Surveillez les arrivées, pauses et départs quotidiens avec des journaux détaillés.</p>
+            </div>
+            <div class="glass-card p-6 hover:bg-white/10 transition cursor-pointer">
+                <div class="w-12 h-12 rounded-full bg-purple-400/20 flex items-center justify-center mb-4">
+                    <i data-feather="map-pin" class="text-purple-300"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Suivi des Localisations</h3>
+                <p class="text-blue-200">Visualisez en temps réel les positions des membres sur une carte interactive.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-black/20 py-8 mt-24">
+        <div class="container mx-auto px-4 text-center text-blue-200">
+            <p>© 2023 Digital Winner Solutions | Suivi de Présence Pro</p>
+        </div>
+    </footer>
+
+    <script>
+        feather.replace();
+        VANTA.GLOBE({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0x3b82f6,
+            backgroundColor: 0x111827,
+            size: 0.8
+        });
+    </script>
+</body>
+</html>

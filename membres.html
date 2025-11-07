@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Membres - Digital Winner Solutions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+    body { font-family: 'Poppins', sans-serif; }
+    .vanta-bg {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: all 0.3s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 255, 255, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-blue-900 to-indigo-900 text-white min-h-screen relative">
+  <div id="vanta-bg" class="vanta-bg"></div>
+
+  <div class="container mx-auto px-4 py-12 relative">
+    <!-- HEADER -->
+    <header class="flex justify-between items-center mb-12">
+      <div class="flex items-center">
+        <img src="images/logo-dws.png" alt="Logo DWS" class="w-12 h-12 mr-4 rounded-full border border-white/20 shadow-md">
+        <h1 class="text-2xl font-bold">Membres de DWS</h1>
+      </div>
+      <a href="index.html" class="text-blue-300 hover:text-white transition flex items-center">
+        <i data-feather="arrow-left" class="mr-2"></i> Retour
+      </a>
+    </header>
+
+    <!-- INTRO -->
+    <section class="mb-12 text-center">
+      <h2 class="text-3xl font-bold mb-4">Notre Organigramme</h2>
+      <p class="text-blue-100 max-w-2xl mx-auto">
+        Découvrez les membres clés de Digital Winner Solutions et leurs rôles dans l’entreprise.
+      </p>
+    </section>
+
+    <!-- GRID DES MEMBRES -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- DG -->
+      <div class="glass-card p-6 text-center">
+        <i data-feather="award" class="mx-auto mb-3 text-yellow-400"></i>
+        <h3 class="text-xl font-semibold">Direction Générale (DG)</h3>
+        <p class="text-blue-200 mt-2">Supervise l’ensemble des activités et fixe les orientations stratégiques.</p>
+      </div>
+
+      <!-- Assistant DG -->
+      <div class="glass-card p-6 text-center">
+        <i data-feather="user-check" class="mx-auto mb-3 text-green-400"></i>
+        <h3 class="text-xl font-semibold">Assistant de Direction (Assistant DG)</h3>
+        <p class="text-blue-200 mt-2">Assiste la Direction Générale dans la coordination des activités.</p>
+      </div>
+
+      <!-- DT -->
+      <div class="glass-card p-6 text-center">
+        <i data-feather="cpu" class="mx-auto mb-3 text-indigo-400"></i>
+        <h3 class="text-xl font-semibold">Direction Technique (DT)</h3>
+        <p class="text-blue-200 mt-2">Supervise la conception et la mise en œuvre des solutions techniques.</p>
+      </div>
+
+      <!-- DAF -->
+      <div class="glass-card p-6 text-center">
+        <i data-feather="briefcase" class="mx-auto mb-3 text-blue-400"></i>
+        <h3 class="text-xl font-semibold">Direction Administrative et Financière (DAF)</h3>
+        <p class="text-blue-200 mt-2">Gère les finances, la comptabilité et les ressources humaines.</p>
+      </div>
+
+      <!-- DCC -->
+      <div class="glass-card p-6 text-center">
+        <i data-feather="message-circle" class="mx-auto mb-3 text-pink-400"></i>
+        <h3 class="text-xl font-semibold">Direction Communication et Commerce (DCC)</h3>
+        <p class="text-blue-200 mt-2">Développe la communication interne et les relations commerciales.</p>
+      </div>
+
+      <!-- SGL -->
+      <div class="glass-card p-6 text-center">
+        <i data-feather="code" class="mx-auto mb-3 text-purple-400"></i>
+        <h3 class="text-xl font-semibold">Service Génie Logiciel (SGL)</h3>
+        <p class="text-blue-200 mt-2">Développe des applications web, mobiles et desktop.</p>
+      </div>
+
+      <!-- SRM -->
+      <div class="glass-card p-6 text-center">
+        <i data-feather="wifi" class="mx-auto mb-3 text-blue-300"></i>
+        <h3 class="text-xl font-semibold">Service Réseaux et Maintenance (SRM)</h3>
+        <p class="text-blue-200 mt-2">Gère la maintenance informatique et les réseaux de l’entreprise.</p>
+      </div>
+
+      <!-- SFVT -->
+      <div class="glass-card p-6 text-center">
+        <i data-feather="book-open" class="mx-auto mb-3 text-amber-400"></i>
+        <h3 class="text-xl font-semibold">Service Formation et Veille Technologique (SFVT)</h3>
+        <p class="text-blue-200 mt-2">Assure la formation continue du personnel et la veille technologique.</p>
+      </div>
+
+      <!-- SRH -->
+      <div class="glass-card p-6 text-center">
+        <i data-feather="users" class="mx-auto mb-3 text-lime-400"></i>
+        <h3 class="text-xl font-semibold">Service Ressources Humaines (SRH)</h3>
+        <p class="text-blue-200 mt-2">Gère le recrutement, la carrière et le bien-être des employés.</p>
+      </div>
+
+      <!-- SA -->
+      <div class="glass-card p-6 text-center">
+        <i data-feather="file-text" class="mx-auto mb-3 text-sky-400"></i>
+        <h3 class="text-xl font-semibold">Secrétariat Administratif (SA)</h3>
+        <p class="text-blue-200 mt-2">Assure le suivi administratif, la gestion des documents et des courriers.</p>
+      </div>
+
+      <!-- SCF -->
+      <div class="glass-card p-6 text-center">
+        <i data-feather="dollar-sign" class="mx-auto mb-3 text-emerald-400"></i>
+        <h3 class="text-xl font-semibold">Service Comptabilité et Finance (SCF)</h3>
+        <p class="text-blue-200 mt-2">Gère les budgets, les transactions et le suivi comptable.</p>
+      </div>
+
+      <!-- SEES -->
+      <div class="glass-card p-6 text-center">
+        <i data-feather="zap" class="mx-auto mb-3 text-yellow-300"></i>
+        <h3 class="text-xl font-semibold">Service Électronique, Électricité et Solaire (SEES)</h3>
+        <p class="text-blue-200 mt-2">Intervient dans l’installation et la maintenance des systèmes électriques et solaires.</p>
+      </div>
+
+      <!-- SCOM -->
+      <div class="glass-card p-6 text-center">
+        <i data-feather="mic" class="mx-auto mb-3 text-orange-400"></i>
+        <h3 class="text-xl font-semibold">Service Communication (SCOM)</h3>
+        <p class="text-blue-200 mt-2">Gère la communication digitale et l’image de marque de DWS.</p>
+      </div>
+
+      <!-- SQ -->
+      <div class="glass-card p-6 text-center">
+        <i data-feather="check-circle" class="mx-auto mb-3 text-teal-400"></i>
+        <h3 class="text-xl font-semibold">Service Qualité (SQ)</h3>
+        <p class="text-blue-200 mt-2">S’assure du respect des standards de qualité dans toutes les activités.</p>
+      </div>
+
+      <!-- Stagiaires -->
+      <div class="glass-card p-6 text-center">
+        <i data-feather="user-plus" class="mx-auto mb-3 text-white"></i>
+        <h3 class="text-xl font-semibold">Stagiaires</h3>
+        <p class="text-blue-200 mt-2">Apprennent et contribuent activement aux projets de DWS en formation pratique.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-black/20 py-8 mt-24">
+    <div class="container mx-auto px-4 text-center text-blue-200">
+      <p>© 2025 Digital Winner Solutions | Équipe DWS</p>
+    </div>
+  </footer>
+
+  <script>
+    feather.replace();
+    VANTA.GLOBE({
+      el: "#vanta-bg",
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      minHeight: 200.00,
+      minWidth: 200.00,
+      scale: 1.00,
+      scaleMobile: 1.00,
+      color: 0x3b82f6,
+      backgroundColor: 0x111827,
+      size: 0.8
+    });
+  </script>
+</body>
+</html>

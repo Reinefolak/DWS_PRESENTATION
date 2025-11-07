@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gestion des Présences - DWS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+    body { font-family: 'Poppins', sans-serif; }
+    .vanta-bg { position: absolute; top:0; left:0; width:100%; height:100%; z-index:-1; }
+    .glass-card {
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    /* amélioration visuelle des inputs pour contraste */
+    input, select {
+      color: #0f172a; /* text-black-ish for readability */
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-blue-900 to-indigo-900 text-white min-h-screen relative">
+  <div id="vanta-bg" class="vanta-bg"></div>
+
+  <div class="container mx-auto px-4 py-12 relative">
+    <!-- HEADER -->
+    <header class="flex justify-between items-center mb-12">
+      <div class="flex items-center">
+        <img src="Logo_DWS_Blanc.png" alt="Logo DWS" class="w-12 h-12 mr-4 rounded-full border border-white/20 shadow-md">
+        <h1 class="text-2xl font-bold">Gestion des Présences DWS</h1>
+      </div>
+      <a href="index.html" class="text-blue-300 hover:text-white transition flex items-center">
+        <i data-feather="arrow-left" class="mr-2"></i> Retour
+      </a>
+    </header>
+
+    <!-- FORMULAIRE D’ENREGISTREMENT -->
+    <section class="glass-card p-8 mb-12 shadow-xl">
+      <h2 class="text-2xl font-bold mb-6 text-center">Enregistrer une Présence</h2>
+      <form id="presenceForm" class="space-y-4" autocomplete="off">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <!-- label lié à l'input via for -->
+            <label for="nom" class="block text-sm font-medium mb-1 cursor-pointer">Nom :</label>
+            <input type="text" id="nom" class="w-full p-2 rounded-lg bg-white/90 text-black placeholder:italic" placeholder="Entrez le nom" required>
+          </div>
+
+          <div>
+            <label for="prenom" class="block text-sm font-medium mb-1 cursor-pointer">Prénom :</label>
+            <input type="text" id="prenom" class="w-full p-2 rounded-lg bg-white/90 text-black placeholder:italic" placeholder="Entrez le prénom" required>
+          </div>
+
+          <div>
+            <label for="arrivee" class="block text-sm font-medium mb-1 cursor-pointer">Heure d'arrivée :</label>
+            <input type="time" id="arrivee" class="w-full p-2 rounded-lg bg-white/90 text-black" required>
+          </div>
+
+          <div>
+            <label for="pauseDepart" class="block text-sm font-medium mb-1 cursor-pointer">Départ en pause :</label>
+            <input type="time" id="pauseDepart" class="w-full p-2 rounded-lg bg-white/90 text-black">
+          </div>
+
+          <div>
+            <label for="pauseRetour" class="block text-sm font-medium mb-1 cursor-pointer">Retour de pause :</label>
+            <input type="time" id="pauseRetour" class="w-full p-2 rounded-lg bg-white/90 text-black">
+          </div>
+
+          <div>
+            <label for="sortie" class="block text-sm font-medium mb-1 cursor-pointer">Heure de sortie :</label>
+            <input type="time" id="sortie" class="w-full p-2 rounded-lg bg-white/90 text-black" required>
+          </div>
+
+          <div>
+            <label for="date" class="block text-sm font-medium mb-1 cursor-pointer">Date :</label>
+            <input type="date" id="date" class="w-full p-2 rounded-lg bg-white/90 text-black" required>
+          </div>
+        </div>
+
+        <div class="text-center mt-6">
+          <button id="enregistrerBtn" type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition font-medium">
+            Enregistrer
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- TABLEAU D’AFFICHAGE DES PRÉSENCES -->
+    <section class="glass-card p-8 shadow-xl">
+      <h2 class="text-2xl font-bold mb-6 text-center">Liste des Présences</h2>
+      <div class="overflow-x-auto">
+        <table class="min-w-full text-sm text-left text-white/90">
+          <thead class="text-blue-300 border-b border-white/30">
+            <tr>
+              <th class="py-2 px-4">Nom</th>
+              <th class="py-2 px-4">Prénom</th>
+              <th class="py-2 px-4">Arrivée</th>
+              <th class="py-2 px-4">Départ Pause</th>
+              <th class="py-2 px-4">Retour Pause</th>
+              <th class="py-2 px-4">Sortie</th>
+              <th class="py-2 px-4">Date</th>
+            </tr>
+          </thead>
+          <tbody id="presenceTable" class="divide-y divide-white/20">
+            <!-- Les lignes s’ajouteront ici automatiquement -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-black/20 py-8 mt-24">
+    <div class="container mx-auto px-4 text-center text-blue-200">
+      <p>© 2025 Digital Winner Solutions | Suivi de Présence</p>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    feather.replace();
+
+    // Animation du fond
+    VANTA.GLOBE({
+      el: "#vanta-bg",
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      minHeight: 200.00,
+      minWidth: 200.00,
+      scale: 1.00,
+      scaleMobile: 1.00,
+      color: 0x3b82f6,
+      backgroundColor: 0x111827,
+      size: 0.8
+    });
+
+    // Références DOM
+    const form = document.getElementById('presenceForm');
+    const table = document.getElementById('presenceTable');
+
+    // Charge les présences depuis localStorage si existantes
+    function loadPresences() {
+      const data = localStorage.getItem('presences_dws');
+      if (!data) return;
+      const arr = JSON.parse(data);
+      arr.forEach(addRowToTable);
+    }
+
+    // Sauvegarde dans localStorage
+    function savePresenceObject(obj) {
+      const data = localStorage.getItem('presences_dws');
+      const arr = data ? JSON.parse(data) : [];
+      arr.push(obj);
+      localStorage.setItem('presences_dws', JSON.stringify(arr));
+    }
+
+    // Ajoute une ligne au tableau (DOM)
+    function addRowToTable(p) {
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td class="py-2 px-4">${escapeHtml(p.nom)}</td>
+        <td class="py-2 px-4">${escapeHtml(p.prenom)}</td>
+        <td class="py-2 px-4">${escapeHtml(p.arrivee)}</td>
+        <td class="py-2 px-4">${escapeHtml(p.pauseDepart || '-')}</td>
+        <td class="py-2 px-4">${escapeHtml(p.pauseRetour || '-')}</td>
+        <td class="py-2 px-4">${escapeHtml(p.sortie)}</td>
+        <td class="py-2 px-4">${escapeHtml(p.date)}</td>
+      `;
+      table.appendChild(row);
+    }
+
+    // échappement simple pour éviter injection HTML
+    function escapeHtml(unsafe) {
+      if (!unsafe && unsafe !== 0) return '';
+      return String(unsafe)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    // Gestion du submit
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const nom = document.getElementById('nom').value.trim();
+      const prenom = document.getElementById('prenom').value.trim();
+      const arrivee = document.getElementById('arrivee').value;
+      const pauseDepart = document.getElementById('pauseDepart').value;
+      const pauseRetour = document.getElementById('pauseRetour').value;
+      const sortie = document.getElementById('sortie').value;
+      const date = document.getElementById('date').value;
+
+      // validation simple
+      if (!nom || !prenom || !arrivee || !sortie || !date) {
+        alert('Merci de remplir les champs obligatoires : Nom, Prénom, Arrivée, Sortie, Date.');
+        return;
+      }
+
+      const presenceObj = { nom, prenom, arrivee, pauseDepart, pauseRetour, sortie, date };
+
+      // Ajout à l'UI et sauvegarde
+      addRowToTable(presenceObj);
+      savePresenceObject(presenceObj);
+
+      // Réinitialiser le formulaire et remettre le focus sur Nom
+      form.reset();
+      document.getElementById('nom').focus();
+    });
+
+    // Initialise la table au chargement
+    document.addEventListener('DOMContentLoaded', () => {
+      loadPresences();
+    });
+  </script>
+</body>
+</html>

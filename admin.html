@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panneau Administrateur – DWS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+    body { font-family: 'Poppins', sans-serif; }
+    .vanta-bg {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .modal {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 50;
+    }
+    .modal-content {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(15px);
+      border-radius: 16px;
+      padding: 2rem;
+      max-width: 600px;
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      overflow-y: auto;
+      max-height: 90vh;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-blue-900 to-indigo-900 text-white min-h-screen">
+  <div id="vanta-bg" class="vanta-bg"></div>
+
+  <!-- HEADER -->
+  <header class="container mx-auto px-4 py-6 flex justify-between items-center">
+    <div class="flex items-center">
+      <img src="Logo_DWS_Blanc.png" alt="Logo DWS" class="w-10 h-10 mr-3 rounded-full border border-white/30 shadow-md" />
+      <h1 class="text-2xl font-bold">Panneau Administrateur</h1>
+    </div>
+    <nav class="hidden md:flex space-x-8">
+      <a href="admin.html" class="hover:text-blue-300 transition">Accueil</a>
+      <a href="membres.html" class="hover:text-blue-300 transition">Membres</a>
+      <a href="presences.html" class="hover:text-blue-300 transition">Présences</a>
+      <a href="localisation.html" class="hover:text-blue-300 transition">Localisations</a>
+      <a href="#" id="logoutBtn" class="hover:text-red-400 transition">Déconnexion</a>
+    </nav>
+  </header>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="container mx-auto px-4 py-12 relative">
+    <!-- PAGE DE CONNEXION ADMIN -->
+    <div id="loginSection" class="max-w-md mx-auto glass-card p-8 shadow-xl">
+      <h2 class="text-2xl font-bold mb-4 text-center">Connexion Administrateur</h2>
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label class="block text-sm mb-2">Nom d’utilisateur</label>
+          <input type="text" id="username" class="w-full p-2 rounded bg-white/10 focus:ring-2 focus:ring-blue-500" required />
+        </div>
+        <div>
+          <label class="block text-sm mb-2">Mot de passe</label>
+          <input type="password" id="password" class="w-full p-2 rounded bg-white/10 focus:ring-2 focus:ring-blue-500" required />
+        </div>
+        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 py-2 rounded font-semibold">
+          <i data-feather="log-in" class="inline mr-2"></i> Se connecter
+        </button>
+      </form>
+    </div>
+
+    <!-- TABLEAU DE BORD ADMIN -->
+    <div id="adminPanel" class="hidden">
+      <h2 class="text-3xl font-bold mb-10 text-center">Tableau de Bord Administrateur</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- GESTION MEMBRES -->
+        <div class="glass-card p-6 hover:bg-white/10 transition cursor-pointer">
+          <div class="w-12 h-12 rounded-full bg-blue-400/20 flex items-center justify-center mb-4">
+            <i data-feather="users" class="text-blue-300"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Gérer les Membres</h3>
+          <p class="text-blue-200 mb-4">Ajoutez, modifiez ou supprimez les membres de l’équipe.</p>
+          <div class="space-x-3">
+            <button id="openAddModal" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded">Ajouter</button>
+            <button id="openManageModal" class="bg-indigo-600 hover:bg-indigo-700 px-4 py-2 rounded">Gérer</button>
+          </div>
+        </div>
+
+        <!-- CONTRÔLER LES PRÉSENCES -->
+        <div class="glass-card p-6 hover:bg-white/10 transition cursor-pointer">
+          <div class="w-12 h-12 rounded-full bg-indigo-400/20 flex items-center justify-center mb-4">
+            <i data-feather="calendar" class="text-indigo-300"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Contrôler les Présences</h3>
+          <p class="text-blue-200 mb-4">Consultez et gérez les présences journalières.</p>
+          <button id="openPresenceModal" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded">Ouvrir</button>
+        </div>
+
+        <!-- SUIVI DES LOCALISATIONS -->
+        <div class="glass-card p-6 hover:bg-white/10 transition cursor-pointer">
+          <div class="w-12 h-12 rounded-full bg-purple-400/20 flex items-center justify-center mb-4">
+            <i data-feather="map-pin" class="text-purple-300"></i>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Suivi des Localisations</h3>
+          <p class="text-blue-200 mb-4">Visualisez les positions des employés sur la carte.</p>
+          <button id="openLocationModal" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded">Ouvrir</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODALES PRÉSENCES -->
+  <div id="presenceModal" class="modal hidden">
+    <div class="modal-content">
+      <h3 class="text-xl font-bold mb-4 text-center">Liste des Présences</h3>
+      <table class="w-full text-left text-sm text-blue-100">
+        <thead class="text-blue-300 border-b border-white/20">
+          <tr>
+            <th class="py-2">Nom</th>
+            <th>Rôle</th>
+            <th>Email</th>
+            <th>Heure d’arrivée</th>
+          </tr>
+        </thead>
+        <tbody id="presenceTable"></tbody>
+      </table>
+      <button id="closePresenceModal" class="w-full mt-5 bg-white/10 hover:bg-white/20 py-2 rounded font-semibold">Fermer</button>
+    </div>
+  </div>
+
+  <div id="locationModal" class="modal hidden">
+    <div class="modal-content">
+      <h3 class="text-xl font-bold mb-4 text-center">Localisations des Employés</h3>
+      <table class="w-full text-left text-sm text-blue-100">
+        <thead class="text-blue-300 border-b border-white/20">
+          <tr>
+            <th class="py-2">Nom</th>
+            <th>Rôle</th>
+            <th>Localisation</th>
+          </tr>
+        </thead>
+        <tbody id="locationTable"></tbody>
+      </table>
+      <button id="closeLocationModal" class="w-full mt-5 bg-white/10 hover:bg-white/20 py-2 rounded font-semibold">Fermer</button>
+    </div>
+  </div>
+
+  <!-- MODALES GESTION MEMBRES -->
+  <div id="addMemberModal" class="modal hidden">
+    <div class="modal-content">
+      <h3 class="text-xl font-bold mb-4 text-center">Ajouter un Membre</h3>
+      <form id="addMemberForm" class="space-y-4">
+        <div>
+          <label class="block text-sm mb-2">Nom</label>
+          <input type="text" id="memberName" class="w-full p-2 rounded bg-white/10 focus:ring-2 focus:ring-blue-500" required />
+        </div>
+        <div>
+          <label class="block text-sm mb-2">Rôle</label>
+          <input type="text" id="memberRole" class="w-full p-2 rounded bg-white/10 focus:ring-2 focus:ring-blue-500" required />
+        </div>
+        <div>
+          <label class="block text-sm mb-2">Email</label>
+          <input type="email" id="memberEmail" class="w-full p-2 rounded bg-white/10 focus:ring-2 focus:ring-blue-500" required />
+        </div>
+        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 py-2 rounded font-semibold">Ajouter</button>
+      </form>
+      <button id="closeAddModal" class="w-full mt-4 bg-white/10 hover:bg-white/20 py-2 rounded font-semibold">Fermer</button>
+    </div>
+  </div>
+
+  <div id="manageMembersModal" class="modal hidden">
+    <div class="modal-content">
+      <h3 class="text-xl font-bold mb-4 text-center">Liste des Membres</h3>
+      <table class="w-full text-left text-sm text-blue-100">
+        <thead class="text-blue-300 border-b border-white/20">
+          <tr>
+            <th class="py-2">Nom</th>
+            <th>Rôle</th>
+            <th>Email</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="membersTable"></tbody>
+      </table>
+      <button id="closeManageModal" class="w-full mt-5 bg-white/10 hover:bg-white/20 py-2 rounded font-semibold">Fermer</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-black/20 py-8 mt-24 text-center text-blue-200">
+    © 2023 Digital Winner Solutions | Interface Administrateur
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    feather.replace();
+    VANTA.GLOBE({ el: "#vanta-bg", mouseControls: true, touchControls: true, color: 0x3b82f6, backgroundColor: 0x111827, size: 0.8 });
+
+    const ADMIN_USERNAME = "admin_dws";
+    const ADMIN_PASSWORD = "dws1234";
+
+    const loginForm = document.getElementById("loginForm");
+    const loginSection = document.getElementById("loginSection");
+    const adminPanel = document.getElementById("adminPanel");
+
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = document.getElementById("username").value.trim();
+      const pass = document.getElementById("password").value.trim();
+      if (user === ADMIN_USERNAME && pass === ADMIN_PASSWORD) {
+        localStorage.setItem("isAdmin", "true");
+        showPanel();
+      } else alert("Identifiants incorrects !");
+    });
+
+    function showPanel() {
+      loginSection.classList.add("hidden");
+      adminPanel.classList.remove("hidden");
+    }
+    if (localStorage.getItem("isAdmin") === "true") showPanel();
+
+    document.getElementById("logoutBtn").onclick = () => {
+      localStorage.removeItem("isAdmin");
+      location.reload();
+    };
+
+    // --- PRÉSENCES ---
+    let presences = JSON.parse(localStorage.getItem("presences_dws")) || [];
+    function updatePresenceTable() {
+      const tbody = document.getElementById("presenceTable");
+      tbody.innerHTML = "";
+      if (presences.length === 0) {
+        tbody.innerHTML = "<tr><td colspan='4' class='text-center py-4 text-blue-200'>Aucune présence enregistrée.</td></tr>";
+        return;
+      }
+      presences.forEach(p => {
+        tbody.innerHTML += `
+          <tr class="border-b border-white/10">
+            <td class="py-2">${p.nom}</td>
+            <td>${p.role}</td>
+            <td>${p.email}</td>
+            <td>${p.date}</td>
+          </tr>`;
+      });
+    }
+
+    // --- LOCALISATIONS ---
+    let locations = JSON.parse(localStorage.getItem("localisationsDWS")) || [];
+    function updateLocationTable() {
+      const tbody = document.getElementById("locationTable");
+      tbody.innerHTML = "";
+      if (locations.length === 0) {
+        tbody.innerHTML = "<tr><td colspan='3' class='text-center py-4 text-blue-200'>Aucune localisation enregistrée.</td></tr>";
+        return;
+      }
+      locations.forEach(l => {
+        tbody.innerHTML += `
+          <tr class="border-b border-white/10">
+            <td class="py-2">${l.nom}</td>
+            <td>${l.role}</td>
+            <td>${l.localisation}</td>
+          </tr>`;
+      });
+    }
+
+    // OUVERTURE MODALES PRÉSENCES
+    document.getElementById("openPresenceModal").onclick = () => updatePresenceTable() || presenceModal.classList.remove("hidden");
+    document.getElementById("closePresenceModal").onclick = () => presenceModal.classList.add("hidden");
+    document.getElementById("openLocationModal").onclick = () => updateLocationTable() || locationModal.classList.remove("hidden");
+    document.getElementById("closeLocationModal").onclick = () => locationModal.classList.add("hidden");
+
+    // --- GESTION MEMBRES ---
+    let members = JSON.parse(localStorage.getItem("membersDWS")) || [];
+
+    function updateMembersTable() {
+      const tbody = document.getElementById("membersTable");
+      tbody.innerHTML = "";
+      if (members.length === 0) {
+        tbody.innerHTML = "<tr><td colspan='4' class='text-center py-4 text-blue-200'>Aucun membre enregistré.</td></tr>";
+        return;
+      }
+      members.forEach((m, index) => {
+        tbody.innerHTML += `
+          <tr class="border-b border-white/10">
+            <td class="py-2">${m.nom}</td>
+            <td>${m.role}</td>
+            <td>${m.email}</td>
+            <td>
+              <button data-index="${index}" class="deleteMember bg-red-500 hover:bg-red-600 px-2 py-1 rounded text-sm">Supprimer</button>
+            </td>
+          </tr>`;
+      });
+
+      // Gestion suppression
+      document.querySelectorAll(".deleteMember").forEach(btn => {
+        btn.onclick = (e) => {
+          const i = e.target.dataset.index;
+          members.splice(i, 1);
+          localStorage.setItem("membersDWS", JSON.stringify(members));
+          updateMembersTable();
+        };
+      });
+    }
+
+    // Boutons Ajouter et Gérer
+    const addModal = document.getElementById("addMemberModal");
+    const manageModal = document.getElementById("manageMembersModal");
+
+    document.getElementById("openAddModal").onclick = () => addModal.classList.remove("hidden");
+    document.getElementById("closeAddModal").onclick = () => addModal.classList.add("hidden");
+
+    document.getElementById("openManageModal").onclick = () => {
+      updateMembersTable();
+      manageModal.classList.remove("hidden");
+    };
+    document.getElementById("closeManageModal").onclick = () => manageModal.classList.add("hidden");
+
+    // Formulaire ajout membre
+    document.getElementById("addMemberForm").onsubmit = (e) => {
+      e.preventDefault();
+      const nom = document.getElementById("memberName").value.trim();
+      const role = document.getElementById("memberRole").value.trim();
+      const email = document.getElementById("memberEmail").value.trim();
+      members.push({ nom, role, email });
+      localStorage.setItem("membersDWS", JSON.stringify(members));
+      document.getElementById("addMemberForm").reset();
+      addModal.classList.add("hidden");
+    };
+  </script>
+</body>
+</html>
